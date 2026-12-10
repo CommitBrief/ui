@@ -41,6 +41,10 @@ updates:
     labels: ["dependencies"]
     ignore:
       - dependency-name: "@wailsio/runtime"
+      # The Node typings follow the Node version CI and the release build run
+      # on (.github/actions/setup, release.yml); a major bump moves with that.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       dependencies-minor-patch:
         update-types: ["minor", "patch"]
